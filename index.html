@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Once Upon A Yawn — Magical Stories for Little Dreamers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0d0a2e;
+    --deep: #1a1245;
+    --purple: #6b3fa0;
+    --lavender: #c084fc;
+    --gold: #fbbf24;
+    --warm: #f59e0b;
+    --cream: #fef3c7;
+    --pink: #f472b6;
+    --teal: #34d399;
+    --white: #ffffff;
+    --star: #fde68a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--night);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+  }
+  .stars {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .star {
+    position: absolute; background: var(--star);
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+  nav {
+    position: fixed; top: 0; width: 100%;
+    z-index: 100; padding: 16px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(180deg, rgba(13,10,46,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+  }
+  .nav-logo {
+    font-family: 'Bubblegum Sans', cursive;
+    font-size: 1.5rem; color: var(--gold);
+    text-shadow: 0 0 20px rgba(251,191,36,0.5);
+  }
+  .nav-links { display: flex; gap: 8px; list-style: none; }
+  .nav-links a {
+    color: var(--lavender); text-decoration: none;
+    font-weight: 700; font-size: 0.85rem;
+    padding: 8px 14px; border-radius: 20px;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: rgba(192,132,252,0.2); color: var(--white);
+  }
+  .hamburger {
+    display: none;
+    background: none;
+    border: 1px solid rgba(192,132,252,0.3);
+    color: var(--lavender);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: rgba(13,10,46,0.98);
+    z-index: 99;
+    flex-direction: column;
+    padding: 20px; gap: 4px;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(192,132,252,0.2);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--lavender); text-decoration: none;
+    font-weight: 700; padding: 14px 16px;
+    border-radius: 12px; font-size: 1rem; transition: all 0.2s;
+  }
+  .mobile-menu a:hover { background: rgba(192,132,252,0.15); color: var(--white); }
+  @media (max-width: 900px) {
+    .nav-links { display: none !important; }
+    .hamburger { display: block; }
+    nav { padding: 14px 20px; }
+  }
+  .page { display: none; }
+  .page.active { display: block; }
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 120px 20px 60px;
+    position: relative; z-index: 1;
+  }
+  .moon {
+    font-size: 5rem;
+    animation: float 4s ease-in-out infinite;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 30px rgba(251,191,36,0.6));
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .hero-title {
+    font-family: 'Bubblegum Sans', cursive;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  .hero-title span.gold { color: var(--gold); text-shadow: 0 0 40px rgba(251,191,36,0.4); }
+  .hero-title span.lav { color: var(--lavender); }
+  .hero-subtitle { font-size: 1.2rem; color: var(--cream); margin-bottom: 12px; font-weight: 600; }
+  .hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+  .hero-tag {
+    background: rgba(192,132,252,0.15);
+    border: 1px solid rgba(192,132,252,0.3);
+    color: var(--lavender); padding: 6px 16px;
+    border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--warm));
+    color: var(--night); border: none; padding: 16px 36px;
+    border-radius: 50px; font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 30px rgba(251,191,36,0.4); transition: all 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); }
+  .btn-secondary {
+    background: rgba(192,132,252,0.15); color: var(--lavender);
+    border: 2px solid rgba(192,132,252,0.4); padding: 14px 34px;
+    border-radius: 50px; font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: all 0.3s;
+  }
+  .btn-secondary:hover { background: rgba(192,132,252,0.25); transform: translateY(-3px); }
+  .features { padding: 80px 40px; position: relative; z-index: 1; }
+  .section-title {
+    font-family: 'Bubblegum Sans', cursive; font-size: 2.5rem;
+    text-align: center; color: var(--gold); margin-bottom: 50px;
+    text-shadow: 0 0 20px rgba(251,191,36,0.3);
+  }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px; max-width: 1100px; margin: 0 auto;
+  }
+  .feature-card {
+    background: linear-gradient(135deg, rgba(26,18,69,0.8), rgba(107,63,160,0.15));
+    border: 1px solid rgba(192,132,252,0.2); border-radius: 24px;
+    padding: 32px 24px; text-align: center; transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .feature-card:hover { transform: translateY(-6px); border-color: rgba(192,132,252,0.5); box-shadow: 0 20px 40px rgba(107,63,160,0.3); }
+  .feature-icon { font-size: 3rem; margin-bottom: 16px; }
+  .feature-card h3 { font-family: 'Bubblegum Sans', cursive; font-size: 1.3rem; color: var(--lavender); margin-bottom: 10px; }
+  .feature-card p { color: rgba(255,255,255,0.7); line-height: 1.6; font-size: 0.95rem; }
+  .page-wrap { padding: 100px 40px 60px; position: relative; z-index: 1; }
+  .age-filters { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 30px; }
+  .age-btn {
+    background: rgba(192,132,252,0.1); border: 2px solid rgba(192,132,252,0.3);
+    color: var(--lavender); padding: 10px 24px; border-radius: 30px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; cursor: pointer;
+    transition: all 0.3s; font-size: 0.95rem;
+  }
+  .age-btn:hover, .age-btn.active {
+    background: linear-gradient(135deg, var(--purple), var(--lavender));
+    color: var(--white); border-color: transparent;
+    box-shadow: 0 4px 20px rgba(107,63,160,0.4);
+  }
+  .category-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+  .cat-tab {
+    background: transparent; border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.6); padding: 8px 20px; border-radius: 20px;
+    font-family: 'Nunito', sans-serif; font-weight: 600; cursor: pointer;
+    transition: all 0.3s; font-size: 0.85rem;
+  }
+  .cat-tab:hover, .cat-tab.active { background: rgba(251,191,36,0.15); border-color: var(--gold); color: var(--gold); }
+  .stories-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px; max-width: 1200px; margin: 0 auto;
+  }
+  .story-card {
+    background: linear-gradient(135deg, rgba(26,18,69,0.9), rgba(107,63,160,0.2));
+    border: 1px solid rgba(192,132,252,0.2); border-radius: 20px;
+    overflow: hidden; transition: all 0.3s; cursor: pointer;
+  }
+  .story-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(107,63,160,0.3); border-color: rgba(192,132,252,0.5); }
+  .story-thumb {
+    height: 140px; display: flex; align-items: center;
+    justify-content: center; font-size: 4rem; position: relative;
+    background: linear-gradient(135deg, rgba(107,63,160,0.3), rgba(192,132,252,0.1));
+  }
+  .story-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--gold); color: var(--night);
+    font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 10px;
+  }
+  .story-info { padding: 20px; }
+  .story-info h3 { font-family: 'Bubblegum Sans', cursive; font-size: 1.1rem; color: var(--white); margin-bottom: 6px; }
+  .story-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .story-age { background: rgba(192,132,252,0.2); color: var(--lavender); font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 10px; }
+  .story-time { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+  .story-desc { color: rgba(255,255,255,0.6); font-size: 0.85rem; line-height: 1.5; margin-bottom: 16px; }
+  .story-actions { display: flex; gap: 8px; }
+  .btn-read {
+    flex: 1; background: linear-gradient(135deg, var(--purple), var(--lavender));
+    color: var(--white); border: none; padding: 10px; border-radius: 12px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; cursor: pointer;
+    font-size: 0.85rem; transition: all 0.3s;
+  }
+  .btn-read:hover { opacity: 0.9; }
+  .btn-listen {
+    background: rgba(251,191,36,0.15); color: var(--gold);
+    border: 1px solid rgba(251,191,36,0.3); padding: 10px 14px;
+    border-radius: 12px; font-family: 'Nunito', sans-serif;
+    font-weight: 700; cursor: pointer; font-size: 0.85rem; transition: all 0.3s;
+  }
+  .btn-listen:hover { background: rgba(251,191,36,0.25); }
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(13,10,46,0.95); z-index: 200;
+    align-items: center; justify-content: center;
+    padding: 20px; backdrop-filter: blur(10px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: linear-gradient(135deg, #1a1245, #2d1b69);
+    border: 1px solid rgba(192,132,252,0.3); border-radius: 28px;
+    padding: 40px; max-width: 700px; width: 100%;
+    max-height: 85vh; overflow-y: auto; position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: rgba(255,255,255,0.1); border: none; color: var(--white);
+    width: 36px; height: 36px; border-radius: 50%;
+    font-size: 1.1rem; cursor: pointer; transition: all 0.3s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.2); }
+  .modal-emoji { font-size: 4rem; text-align: center; margin-bottom: 16px; }
+  .modal-title { font-family: 'Bubblegum Sans', cursive; font-size: 2rem; color: var(--gold); text-align: center; margin-bottom: 8px; }
+  .modal-meta { text-align: center; color: var(--lavender); font-size: 0.9rem; margin-bottom: 20px; }
+  .modal-story { color: rgba(255,255,255,0.85); line-height: 2; font-size: 1.05rem; margin-bottom: 20px; }
+  .modal-story p { margin-bottom: 16px; }
+  .voice-player {
+    background: rgba(107,63,160,0.2); border: 1px solid rgba(192,132,252,0.2);
+    border-radius: 16px; padding: 20px; margin-bottom: 20px;
+  }
+  .voice-label { font-weight: 700; color: var(--lavender); margin-bottom: 12px; font-size: 0.9rem; }
+  .voice-options { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .voice-opt {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white); padding: 8px 16px; border-radius: 20px;
+    font-family: 'Nunito', sans-serif; font-weight: 600; cursor: pointer;
+    font-size: 0.85rem; transition: all 0.3s;
+  }
+  .voice-opt.selected, .voice-opt:hover { background: linear-gradient(135deg, var(--purple), var(--lavender)); border-color: transparent; }
+  .play-controls { display: flex; gap: 10px; align-items: center; }
+  .play-btn {
+    background: linear-gradient(135deg, var(--gold), var(--warm));
+    color: var(--night); border: none; padding: 12px 28px;
+    border-radius: 30px; font-family: 'Nunito', sans-serif;
+    font-weight: 800; cursor: pointer; font-size: 1rem; transition: all 0.3s;
+  }
+  .play-btn:hover { transform: scale(1.05); }
+  .speed-select {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white); padding: 10px 14px; border-radius: 12px;
+    font-family: 'Nunito', sans-serif; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+  }
+  .reading-progress { background: rgba(255,255,255,0.1); border-radius: 10px; height: 6px; margin-top: 12px; overflow: hidden; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold), var(--lavender)); border-radius: 10px; width: 0%; transition: width 0.3s; }
+  .vocab-box {
+    background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.3);
+    border-radius: 14px; padding: 16px 20px; margin-top: 16px;
+  }
+  .vocab-word { font-family: 'Bubblegum Sans', cursive; color: var(--teal); font-size: 1.2rem; margin-bottom: 4px; }
+  .vocab-def { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+  .comprehension-box {
+    background: rgba(192,132,252,0.08); border: 1px solid rgba(192,132,252,0.25);
+    border-radius: 14px; padding: 20px; margin-top: 16px;
+  }
+  .comp-question { font-weight: 700; color: var(--lavender); margin-bottom: 14px; font-size: 0.95rem; }
+  .comp-options { display: flex; flex-direction: column; gap: 8px; }
+  .comp-opt {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); padding: 10px 16px; border-radius: 10px;
+    font-family: 'Nunito', sans-serif; font-weight: 600;
+    cursor: pointer; text-align: left; font-size: 0.9rem; transition: all 0.3s;
+  }
+  .comp-opt:hover { background: rgba(192,132,252,0.15); border-color: var(--lavender); }
+  .comp-opt.correct { background: rgba(52,211,153,0.2); border-color: var(--teal); color: var(--teal); }
+  .comp-opt.wrong { background: rgba(244,114,182,0.1); border-color: var(--pink); color: var(--pink); }
+  .gen-wrap { max-width: 800px; margin: 0 auto; }
+  .gen-form {
+    background: linear-gradient(135deg, rgba(26,18,69,0.9), rgba(107,63,160,0.15));
+    border: 1px solid rgba(192,132,252,0.2); border-radius: 28px; padding: 40px; margin-bottom: 30px;
+  }
+  .form-row { margin-bottom: 24px; }
+  .form-label { display: block; color: var(--lavender); font-weight: 700; margin-bottom: 10px; font-size: 0.95rem; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(192,132,252,0.25); color: var(--white);
+    padding: 14px 18px; border-radius: 14px;
+    font-family: 'Nunito', sans-serif; font-size: 0.95rem; transition: all 0.3s; outline: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--lavender); background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 0 3px rgba(192,132,252,0.15);
+  }
+  .form-select option { background: #1a1245; }
+  .form-textarea { height: 80px; resize: none; }
+  .pills-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7); padding: 8px 16px; border-radius: 20px;
+    font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .pill:hover, .pill.selected { background: rgba(192,132,252,0.2); border-color: var(--lavender); color: var(--lavender); }
+  .feeling-pill.selected { background: rgba(251,191,36,0.2) !important; border-color: var(--gold) !important; color: var(--gold) !important; }
+  .generate-btn {
+    width: 100%; background: linear-gradient(135deg, var(--gold), var(--warm));
+    color: var(--night); border: none; padding: 18px; border-radius: 16px;
+    font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 800;
+    cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 30px rgba(251,191,36,0.3);
+  }
+  .generate-btn:hover { transform: translateY(-2px); }
+  .generate-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .generated-story {
+    background: linear-gradient(135deg, rgba(26,18,69,0.9), rgba(107,63,160,0.15));
+    border: 1px solid rgba(192,132,252,0.3); border-radius: 28px; padding: 40px; display: none;
+  }
+  .generated-story.visible { display: block; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .gen-story-title { font-family: 'Bubblegum Sans', cursive; font-size: 1.8rem; color: var(--gold); margin-bottom: 20px; }
+  .gen-story-text { color: rgba(255,255,255,0.85); line-height: 2; font-size: 1rem; }
+  .gen-story-text p { margin-bottom: 14px; }
+  .loading-dots { display: flex; gap: 8px; justify-content: center; padding: 40px; }
+  .dot { width: 12px; height: 12px; background: var(--lavender); border-radius: 50%; animation: bounce 1.2s ease-in-out infinite; }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(-12px); opacity: 1; } }
+  .songs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+  .song-card {
+    background: linear-gradient(135deg, rgba(26,18,69,0.9), rgba(107,63,160,0.15));
+    border: 1px solid rgba(192,132,252,0.2); border-radius: 20px;
+    padding: 24px; display: flex; align-items: center; gap: 16px;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .song-card:hover { transform: translateX(6px); border-color: rgba(192,132,252,0.4); }
+  .song-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--purple), var(--lavender));
+    border-radius: 16px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.8rem; flex-shrink: 0;
+  }
+  .song-info h3 { font-family: 'Bubblegum Sans', cursive; font-size: 1rem; color: var(--white); margin-bottom: 4px; }
+  .song-info p { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+  .song-play {
+    margin-left: auto; background: rgba(251,191,36,0.15);
+    border: 1px solid rgba(251,191,36,0.3); color: var(--gold);
+    width: 40px; height: 40px; border-radius: 50%; font-size: 1rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.3s;
+  }
+  .song-play:hover, .song-play.playing { background: var(--gold); color: var(--night); }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .song-play.playing { animation: pulse 1s ease-in-out infinite; }
+  .folktale-banner {
+    background: linear-gradient(135deg, rgba(52,211,153,0.1), rgba(251,191,36,0.1));
+    border: 1px solid rgba(52,211,153,0.3); border-radius: 20px;
+    padding: 20px 28px; max-width: 1200px; margin: 0 auto 30px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .folktale-banner span { font-size: 2rem; }
+  .folktale-banner p { color: var(--teal); font-weight: 700; }
+  .folktale-banner small { color: rgba(255,255,255,0.6); display: block; font-size: 0.85rem; margin-top: 2px; }
+  .sounds-mixer {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px; max-width: 1000px; margin: 0 auto;
+  }
+  .sound-track {
+    background: linear-gradient(135deg, rgba(26,18,69,0.9), rgba(107,63,160,0.15));
+    border: 1px solid rgba(192,132,252,0.2); border-radius: 20px;
+    padding: 24px; text-align: center; transition: all 0.3s;
+  }
+  .sound-track.active { border-color: var(--gold); box-shadow: 0 0 20px rgba(251,191,36,0.2); }
+  .sound-icon { font-size: 2.5rem; margin-bottom: 8px; }
+  .sound-name { font-family: 'Bubblegum Sans', cursive; color: var(--lavender); margin-bottom: 16px; font-size: 1.1rem; }
+  .sound-vol { width: 100%; margin-bottom: 16px; accent-color: var(--gold); cursor: pointer; }
+  .sound-toggle {
+    background: rgba(251,191,36,0.15); border: 1px solid rgba(251,191,36,0.3);
+    color: var(--gold); padding: 8px 20px; border-radius: 20px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; cursor: pointer;
+    transition: all 0.3s; font-size: 0.9rem;
+  }
+  .sound-toggle.playing { background: var(--gold); color: var(--night); }
+  .timer-box {
+    background: linear-gradient(135deg, rgba(26,18,69,0.9), rgba(107,63,160,0.15));
+    border: 1px solid rgba(192,132,252,0.2); border-radius: 20px;
+    padding: 30px; max-width: 600px; margin: 40px auto 0; text-align: center;
+  }
+  .dashboard-card {
+    background: linear-gradient(135deg, rgba(26,18,69,0.9), rgba(107,63,160,0.15));
+    border: 1px solid rgba(192,132,252,0.2); border-radius: 24px;
+    padding: 30px; margin-bottom: 24px;
+  }
+  .dash-title { font-family: 'Bubblegum Sans', cursive; font-size: 1.4rem; color: var(--gold); margin-bottom: 20px; }
+  .streak-days { display: flex; gap: 8px; flex-wrap: wrap; }
+  .streak-day {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700;
+  }
+  .streak-day.done { background: var(--gold); color: var(--night); }
+  .streak-day.missed { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.3); }
+  .streak-day.today { border: 2px solid var(--lavender); color: var(--lavender); background: rgba(192,132,252,0.1); }
+  .badges-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+  .badge-item {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 16px; text-align: center; width: 100px; transition: all 0.3s;
+  }
+  .badge-item.earned { border-color: var(--gold); background: rgba(251,191,36,0.1); }
+  .badge-item .badge-icon { font-size: 2rem; margin-bottom: 6px; }
+  .badge-item .badge-name { font-size: 0.7rem; color: rgba(255,255,255,0.4); font-weight: 700; }
+  .badge-item.earned .badge-name { color: var(--gold); }
+  .routine-steps { display: flex; flex-direction: column; gap: 12px; }
+  .routine-step {
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 16px 20px; transition: all 0.3s;
+  }
+  .routine-step.active { border-color: var(--gold); background: rgba(251,191,36,0.08); }
+  .routine-step.done { border-color: var(--teal); background: rgba(52,211,153,0.08); }
+  .step-icon { font-size: 1.8rem; }
+  .step-info { flex: 1; }
+  .step-info h4 { font-weight: 700; color: var(--white); margin-bottom: 2px; font-size: 0.95rem; }
+  .step-info p { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+  .step-timer { font-family: 'Bubblegum Sans', cursive; color: var(--lavender); font-size: 1.1rem; min-width: 50px; text-align: right; }
+  .skin-tones { display: flex; gap: 10px; flex-wrap: wrap; }
+  .skin-dot {
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    border: 3px solid transparent; transition: all 0.3s;
+  }
+  .skin-dot.selected { border-color: var(--gold); transform: scale(1.2); }
+  footer { position: relative; z-index: 1; padding: 60px 40px 40px; border-top: 1px solid rgba(192,132,252,0.1); text-align: center; }
+  footer .footer-logo { font-family: 'Bubblegum Sans', cursive; font-size: 2rem; color: var(--gold); margin-bottom: 12px; }
+  footer p { color: rgba(255,255,255,0.4); font-size: 0.85rem; }
+  @media (max-width: 600px) {
+    .page-wrap { padding: 100px 16px 60px; }
+    .gen-form, .modal, .dashboard-card { padding: 20px; }
+    .modal { padding: 20px; }
+  }
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { position: absolute; top: 0; left: 0; background: white; color: black; padding: 40px; font-family: Georgia, serif; font-size: 14px; line-height: 1.8; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="starsContainer"></div>
+
+<nav>
+  <div class="nav-logo">✨ Once Upon A Yawn</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">🏠 Home</a></li>
+    <li><a href="#" onclick="showPage('stories')" id="nav-stories">📚 Stories</a></li>
+    <li><a href="#" onclick="showPage('songs')" id="nav-songs">🎵 Songs</a></li>
+    <li><a href="#" onclick="showPage('sounds')" id="nav-sounds">🌊 Sounds</a></li>
+    <li><a href="#" onclick="showPage('generate')" id="nav-generate">✨ AI Stories</a></li>
+    <li><a href="#" onclick="showPage('badday')" id="nav-badday">💛 Bad Day</a></li>
+    <li><a href="#" onclick="showPage('dashboard')" id="nav-dashboard">👨‍👩‍👧 Parents</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');toggleMenu()">🏠 Home</a>
+  <a href="#" onclick="showPage('stories');toggleMenu()">📚 Stories</a>
+  <a href="#" onclick="showPage('songs');toggleMenu()">🎵 Songs</a>
+  <a href="#" onclick="showPage('sounds');toggleMenu()">🌊 Sleep Sounds</a>
+  <a href="#" onclick="showPage('generate');toggleMenu()">✨ AI Stories</a>
+  <a href="#" onclick="showPage('badday');toggleMenu()">💛 Bad Day Mode</a>
+  <a href="#" onclick="showPage('dashboard');toggleMenu()">👨‍👩‍👧 Parent Dashboard</a>
+</div>
+
+<!-- HOME -->
+<div id="home-page" class="page active">
+  <section id="hero">
+    <div class="moon">🌙</div>
+    <h1 class="hero-title">
+      <span class="gold">Once Upon</span><br>
+      <span class="lav">A Yawn</span>
+    </h1>
+    <p class="hero-subtitle">Magical stories for little dreamers 💗</p>
+    <div class="hero-tags">
+      <span class="hero-tag">⭐ Bedtime Stories</span>
+      <span class="hero-tag">🎵 Sweet Songs</span>
+      <span class="hero-tag">🌍 African Folktales</span>
+      <span class="hero-tag">✨ AI Story Builder</span>
+      <span class="hero-tag">🌊 Sleep Sounds</span>
+      <span class="hero-tag">💛 Bad Day Mode</span>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('stories')">📖 Explore Stories</button>
+      <button class="btn-secondary" onclick="showPage('generate')">✨ Create My Story</button>
+    </div>
+  </section>
+  <section class="features">
+    <h2 class="section-title">🌟 Everything for Bedtime</h2>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">📚</div><h3>Story Library</h3><p>Bedtime stories sorted by age — from toddlers to age 10. New stories every week.</p></div>
+      <div class="feature-card"><div class="feature-icon">✨</div><h3>AI Story Builder</h3><p>Type your child's name and we build a personalised story just for them in seconds.</p></div>
+      <div class="feature-card"><div class="feature-icon">🎙️</div><h3>Choose a Voice</h3><p>Pick Mama Bear, Grandpa or the Storyteller to read aloud in a soothing bedtime voice.</p></div>
+      <div class="feature-card"><div class="feature-icon">🌍</div><h3>African Folktales</h3><p>Anansi, Tortoise, Sundiata and more — rich African stories your child won't find elsewhere.</p></div>
+      <div class="feature-card"><div class="feature-icon">🌊</div><h3>Sleep Sounds</h3><p>Mix rain, ocean, white noise and lullabies into the perfect bedtime atmosphere.</p></div>
+      <div class="feature-card"><div class="feature-icon">💛</div><h3>Bad Day Mode</h3><p>Tell us how your child feels. We find the perfect healing story for that exact emotion.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏅</div><h3>Streak & Badges</h3><p>Track bedtime streaks and earn badges. Seven nights in a row earns the Dream Star badge.</p></div>
+      <div class="feature-card"><div class="feature-icon">👨‍👩‍👧</div><h3>Parent Dashboard</h3><p>Track reading history, manage the bedtime routine timer and celebrate your child's progress.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- STORIES -->
+<div id="stories-page" class="page">
+  <div class="page-wrap">
+    <h2 class="section-title" style="padding-top:0">📖 Story Library</h2>
+    <div class="folktale-banner">
+      <span>🌍</span>
+      <div><p>African Folktales Collection</p><small>Anansi, Sundiata, Tortoise & more — stories your child deserves to hear</small></div>
+    </div>
+    <div class="age-filters">
+      <button class="age-btn active" onclick="filterAge(this,'all')">All Ages</button>
+      <button class="age-btn" onclick="filterAge(this,'2-3')">Ages 2–3</button>
+      <button class="age-btn" onclick="filterAge(this,'4-5')">Ages 4–5</button>
+      <button class="age-btn" onclick="filterAge(this,'6-7')">Ages 6–7</button>
+      <button class="age-btn" onclick="filterAge(this,'8-10')">Ages 8–10</button>
+    </div>
+    <div class="category-tabs">
+      <button class="cat-tab active" onclick="filterCat(this,'all')">All</button>
+      <button class="cat-tab" onclick="filterCat(this,'bedtime')">🌙 Bedtime</button>
+      <button class="cat-tab" onclick="filterCat(this,'folktale')">🌍 Folktales</button>
+      <button class="cat-tab" onclick="filterCat(this,'emotional')">💛 Feelings</button>
+      <button class="cat-tab" onclick="filterCat(this,'adventure')">🗺️ Adventure</button>
+      <button class="cat-tab" onclick="filterCat(this,'animals')">🐾 Animals</button>
+    </div>
+    <div class="stories-grid" id="storiesGrid"></div>
+  </div>
+</div>
+
+<!-- SONGS -->
+<div id="songs-page" class="page">
+  <div class="page-wrap">
+    <h2 class="section-title" style="padding-top:0">🎵 Bedtime Songs</h2>
+    <div class="songs-grid" id="songsGrid"></div>
+  </div>
+</div>
+
+<!-- SLEEP SOUNDS -->
+<div id="sounds-page" class="page">
+  <div class="page-wrap">
+    <h2 class="section-title" style="padding-top:0">🌊 Sleep Sounds</h2>
+    <p style="text-align:center;color:rgba(255,255,255,0.6);margin-bottom:40px">Mix your perfect bedtime atmosphere</p>
+    <div class="sounds-mixer">
+      <div class="sound-track" id="track-rain"><div class="sound-icon">🌧️</div><div class="sound-name">Rain</div><input type="range" class="sound-vol" min="0" max="100" value="50" oninput="setVolume('rain',this.value)"><button class="sound-toggle" id="btn-rain" onclick="toggleSound('rain')">▶ Play</button></div>
+      <div class="sound-track" id="track-ocean"><div class="sound-icon">🌊</div><div class="sound-name">Ocean Waves</div><input type="range" class="sound-vol" min="0" max="100" value="50" oninput="setVolume('ocean',this.value)"><button class="sound-toggle" id="btn-ocean" onclick="toggleSound('ocean')">▶ Play</button></div>
+      <div class="sound-track" id="track-fire"><div class="sound-icon">🔥</div><div class="sound-name">Crackling Fire</div><input type="range" class="sound-vol" min="0" max="100" value="50" oninput="setVolume('fire',this.value)"><button class="sound-toggle" id="btn-fire" onclick="toggleSound('fire')">▶ Play</button></div>
+      <div class="sound-track" id="track-wind"><div class="sound-icon">🍃</div><div class="sound-name">Forest Wind</div><input type="range" class="sound-vol" min="0" max="100" value="50" oninput="setVolume('wind',this.value)"><button class="sound-toggle" id="btn-wind" onclick="toggleSound('wind')">▶ Play</button></div>
+      <div class="sound-track" id="track-white"><div class="sound-icon">⬜</div><div class="sound-name">White Noise</div><input type="range" class="sound-vol" min="0" max="100" value="50" oninput="setVolume('white',this.value)"><button class="sound-toggle" id="btn-white" onclick="toggleSound('white')">▶ Play</button></div>
+      <div class="sound-track" id="track-lullaby"><div class="sound-icon">🎵</div><div class="sound-name">Soft Lullaby Tone</div><input type="range" class="sound-vol" min="0" max="100" value="50" oninput="setVolume('lullaby',this.value)"><button class="sound-toggle" id="btn-lullaby" onclick="toggleSound('lullaby')">▶ Play</button></div>
+    </div>
+    <div class="timer-box">
+      <h3 style="font-family:'Bubblegum Sans',cursive;color:var(--gold);margin-bottom:16px;font-size:1.5rem">⏱ Sleep Timer — Stop sounds after</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px">
+        <button class="age-btn" onclick="setSleepTimer(15)">15 min</button>
+        <button class="age-btn" onclick="setSleepTimer(30)">30 min</button>
+        <button class="age-btn" onclick="setSleepTimer(45)">45 min</button>
+        <button class="age-btn" onclick="setSleepTimer(60)">1 hour</button>
+      </div>
+      <div id="sleepTimerDisplay" style="font-family:'Bubblegum Sans',cursive;font-size:2.5rem;color:var(--lavender);display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BAD DAY MODE -->
+<div id="badday-page" class="page">
+  <div class="page-wrap">
+    <div class="gen-wrap">
+      <div style="text-align:center;margin-bottom:40px">
+        <div style="font-size:4rem;margin-bottom:16px">💛</div>
+        <h2 class="section-title" style="margin-bottom:10px">I Had a Bad Day</h2>
+        <p style="color:rgba(255,255,255,0.6)">Tell us how your child feels. We will find the perfect story.</p>
+      </div>
+      <div class="gen-form">
+        <div class="form-row">
+          <label class="form-label">👶 Child's name</label>
+          <input class="form-input" id="baddayName" type="text" placeholder="e.g. Amara, Tunde, Lily...">
+        </div>
+        <div class="form-row">
+          <label class="form-label">💭 How are they feeling right now?</label>
+          <div class="pills-row">
+            <span class="feeling-pill pill" onclick="selectFeeling(this,'sad')">😢 Sad</span>
+            <span class="feeling-pill pill" onclick="selectFeeling(this,'angry')">😠 Angry</span>
+            <span class="feeling-pill pill" onclick="selectFeeling(this,'scared')">😨 Scared</span>
+            <span class="feeling-pill pill" onclick="selectFeeling(this,'lonely')">😔 Lonely</span>
+            <span class="feeling-pill pill" onclick="selectFeeling(this,'worried')">😟 Worried</span>
+            <span class="feeling-pill pill" onclick="selectFeeling(this,'left out')">🥺 Left Out</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">📖 What happened? (optional)</label>
+          <textarea class="form-input form-textarea" id="baddayWhat" placeholder="e.g. They argued with a friend, dropped their ice cream..."></textarea>
+        </div>
+        <button class="generate-btn" id="baddayBtn" onclick="generateBadDayStory()">💛 Find My Story</button>
+      </div>
+      <div class="generated-story" id="baddayStory">
+        <div id="baddayLoading" class="loading-dots" style="display:none"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        <div id="baddayOutput" style="display:none">
+          <h3 class="gen-story-title" id="baddayTitle"></h3>
+          <div class="voice-player">
+            <div class="voice-label">🎙️ Choose a voice</div>
+            <div class="voice-options">
+              <button class="voice-opt selected" onclick="selectVoice(this,'Mama Bear')">🐻 Mama Bear</button>
+              <button class="voice-opt" onclick="selectVoice(this,'Grandpa')">👴 Grandpa</button>
+              <button class="voice-opt" onclick="selectVoice(this,'Storyteller')">🌟 Storyteller</button>
+            </div>
+            <div class="play-controls">
+              <button class="play-btn" id="baddayPlayBtn" onclick="playBadDayStory()">▶ Read to Me</button>
+              <select class="speed-select" id="baddaySpeed"><option value="0.8">Slow</option><option value="1" selected>Normal</option></select>
+            </div>
+            <div class="reading-progress"><div class="progress-bar" id="baddayProgress"></div></div>
+          </div>
+          <div class="gen-story-text" id="baddayText"></div>
+          <button class="generate-btn" style="margin-top:20px" onclick="printStory('baddayTitle','baddayText')">🖨️ Print This Story</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI GENERATE -->
+<div id="generate-page" class="page">
+  <div class="page-wrap">
+    <div class="gen-wrap">
+      <h2 class="section-title" style="margin-bottom:10px">✨ Build Your Child's Story</h2>
+      <p style="text-align:center;color:rgba(255,255,255,0.6);margin-bottom:40px">Personalised in seconds — powered by AI</p>
+      <div class="gen-form">
+        <div class="form-row">
+          <label class="form-label">👶 Child's Name</label>
+          <input class="form-input" id="childName" type="text" placeholder="e.g. Amara, Tunde, Lily...">
+        </div>
+        <div class="form-row">
+          <label class="form-label">🎂 Age Group</label>
+          <select class="form-select" id="ageGroup">
+            <option value="2-3">2–3 years (very simple)</option>
+            <option value="4-5" selected>4–5 years (short adventure)</option>
+            <option value="6-7">6–7 years (longer with a lesson)</option>
+            <option value="8-10">8–10 years (richer story)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">🌍 Character Skin Tone</label>
+          <div class="skin-tones">
+            <div class="skin-dot selected" style="background:#FDDBB4" onclick="selectSkin(this,'light')" title="Light"></div>
+            <div class="skin-dot" style="background:#E8B88A" onclick="selectSkin(this,'medium light')" title="Medium Light"></div>
+            <div class="skin-dot" style="background:#C68642" onclick="selectSkin(this,'medium')" title="Medium"></div>
+            <div class="skin-dot" style="background:#8D5524" onclick="selectSkin(this,'medium dark')" title="Medium Dark"></div>
+            <div class="skin-dot" style="background:#4A2912" onclick="selectSkin(this,'dark')" title="Dark"></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">🌟 Favourite Things (pick any)</label>
+          <div class="pills-row" id="favPills">
+            <span class="pill" onclick="togglePill(this)">🦁 Lions</span>
+            <span class="pill" onclick="togglePill(this)">🐉 Dragons</span>
+            <span class="pill" onclick="togglePill(this)">🌈 Rainbows</span>
+            <span class="pill" onclick="togglePill(this)">🚀 Space</span>
+            <span class="pill" onclick="togglePill(this)">🌊 Ocean</span>
+            <span class="pill" onclick="togglePill(this)">🦋 Butterflies</span>
+            <span class="pill" onclick="togglePill(this)">🏰 Castles</span>
+            <span class="pill" onclick="togglePill(this)">🌿 Forest</span>
+            <span class="pill" onclick="togglePill(this)">🎨 Painting</span>
+            <span class="pill" onclick="togglePill(this)">🦊 Foxes</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">💛 Story Theme</label>
+          <select class="form-select" id="storyTheme">
+            <option value="bravery">Bravery & Courage</option>
+            <option value="kindness">Kindness & Sharing</option>
+            <option value="friendship">Friendship</option>
+            <option value="bedtime">Going to Sleep Happily</option>
+            <option value="bad day">After a Bad Day</option>
+            <option value="curiosity">Curiosity & Discovery</option>
+            <option value="african folktale">African Folktale</option>
+          </select>
+        </div>
+        <button class="generate-btn" id="genBtn" onclick="generateStory()">✨ Create My Story</button>
+      </div>
+      <div class="generated-story" id="generatedStory">
+        <div id="loadingDots" class="loading-dots" style="display:none"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        <div id="storyOutput" style="display:none">
+          <h3 class="gen-story-title" id="genTitle"></h3>
+          <div class="voice-player">
+            <div class="voice-label">🎙️ Choose a voice to read aloud</div>
+            <div class="voice-options">
+              <button class="voice-opt selected" onclick="selectVoice(this,'Mama Bear')">🐻 Mama Bear</button>
+              <button class="voice-opt" onclick="selectVoice(this,'Grandpa')">👴 Grandpa</button>
+              <button class="voice-opt" onclick="selectVoice(this,'Storyteller')">🌟 Storyteller</button>
+              <button class="voice-opt" onclick="selectVoice(this,'Princess')">👸 Princess</button>
+            </div>
+            <div class="play-controls">
+              <button class="play-btn" id="genPlayBtn" onclick="playGenStory()">▶ Read to Me</button>
+              <select class="speed-select" id="genSpeed"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select>
+            </div>
+            <div class="reading-progress"><div class="progress-bar" id="genProgress"></div></div>
+          </div>
+          <div class="gen-story-text" id="genStoryText"></div>
+          <button class="generate-btn" style="margin-top:20px" onclick="printStory('genTitle','genStoryText')">🖨️ Print This Story</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PARENT DASHBOARD -->
+<div id="dashboard-page" class="page">
+  <div class="page-wrap" style="max-width:900px;margin:0 auto">
+    <h2 class="section-title" style="padding-top:0">👨‍👩‍👧 Parent Dashboard</h2>
+    <div class="dashboard-card">
+      <h3 class="dash-title">🔥 Bedtime Streak</h3>
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+        <div style="text-align:center">
+          <div style="font-family:'Bubblegum Sans',cursive;font-size:3.5rem;color:var(--gold)" id="streakCount">0</div>
+          <div style="color:rgba(255,255,255,0.6);font-size:0.85rem">nights in a row</div>
+        </div>
+        <div class="streak-days" id="streakDays"></div>
+        <button class="btn-read" style="margin-left:auto;padding:12px 24px" onclick="markTonight()">✅ Mark Tonight Done</button>
+      </div>
+    </div>
+    <div class="dashboard-card">
+      <h3 class="dash-title">🏅 Badges Earned</h3>
+      <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+    <div class="dashboard-card">
+      <h3 class="dash-title">📖 Recently Read</h3>
+      <div id="recentlyRead" style="color:rgba(255,255,255,0.5);font-size:0.9rem">No stories read yet. Start reading to track history.</div>
+    </div>
+    <div class="dashboard-card">
+      <h3 class="dash-title">🌙 Bedtime Routine Timer</h3>
+      <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-bottom:20px">Guide your child through a calming bedtime routine step by step.</p>
+      <div class="routine-steps" id="routineSteps"></div>
+      <button class="generate-btn" style="margin-top:20px" id="routineBtn" onclick="startRoutine()">▶ Start Routine</button>
+    </div>
+  </div>
+</div>
+
+<!-- STORY READER MODAL -->
+<div class="modal-overlay" id="storyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-emoji" id="modalEmoji"></div>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="modal-meta" id="modalMeta"></p>
+    <div class="voice-player">
+      <div class="voice-label">🎙️ Choose a voice</div>
+      <div class="voice-options">
+        <button class="voice-opt selected" onclick="selectVoice(this,'Mama Bear')">🐻 Mama Bear</button>
+        <button class="voice-opt" onclick="selectVoice(this,'Grandpa')">👴 Grandpa</button>
+        <button class="voice-opt" onclick="selectVoice(this,'Storyteller')">🌟 Storyteller</button>
+      </div>
+      <div class="play-controls">
+        <button class="play-btn" id="modalPlayBtn" onclick="playModalStory()">▶ Read to Me</button>
+        <select class="speed-select" id="modalSpeed"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select>
+      </div>
+      <div class="reading-progress"><div class="progress-bar" id="modalProgress"></div></div>
+    </div>
+    <div class="modal-story" id="modalStory"></div>
+    <div id="modalVocab"></div>
+    <div id="modalComp"></div>
+  </div>
+</div>
+
+<div id="printArea" style="display:none"></div>
+
+<footer>
+  <div class="footer-logo">🌙 Once Upon A Yawn</div>
+  <p>Bedtime Stories • Sweet Dreams • Happy Hearts</p>
+  <p style="margin-top:8px">Made with 💜 for little dreamers everywhere</p>
+  </footer>
+  <script>
+// STARS
+const starsContainer = document.getElementById('starsContainer');
+for (let i = 0; i < 120; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  const size = Math.random() * 3 + 1;
+  star.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${2+Math.random()*4}s;--delay:${Math.random()*4}s;`;
+  starsContainer.appendChild(star);
+}
+
+// NAV
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById(page+'-page').classList.add('active');
+  const navEl = document.getElementById('nav-'+page);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0,0);
+  stopSpeech();
+}
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// STORY DATA
+const stories = [
+  {
+    id:1, emoji:'🦁', title:'The Lion Who Lost His Roar',
+    age:'4-5', cat:'animals', time:'5 min', badge:'Popular',
+    vocab:{ word:'Savanna', def:'A large flat grassland in Africa where lions, elephants and zebras live.' },
+    comp:{ q:'Why did Simba lose his roar?', opts:['He forgot to believe in himself','He ate too much','He was too tired','A witch took it'], correct:0 },
+    desc:'Simba the lion wakes up to find his roar has gone. His friends help him find it in the most unexpected place.',
+    story:`<p>Once upon a time, in the golden grasslands of the savanna, there lived a young lion named Simba. Every morning, Simba would stretch his golden paws, shake his fluffy mane, and let out a great big ROAR to welcome the day.</p><p>But one Tuesday morning, something very strange happened. Simba opened his mouth wide, took a deep breath, and... "squeak."</p><p>Simba blinked. He tried again. "Squeak!" He looked around quickly to make sure nobody had heard. The zebras had heard. They were already giggling.</p><p>"Don't worry, Simba," said his best friend Zara the giraffe, bending her long neck down kindly. "We'll help you find your roar."</p><p>They searched behind the baobab tree. No roar. They searched inside the watering hole. No roar. They even asked old Tortoise, who had been sitting in the same spot for forty years.</p><p>"Your roar," said Tortoise slowly, "is where it always was. In your heart. You just forgot to believe in it."</p><p>Simba closed his eyes. He thought about all the things he loved — the warm sun, his mother's hugs, his friends' laughter. He felt something warm and big grow in his chest... And then — ROAARRR!!!</p><p>The birds flew out of the trees. The zebras jumped. Even Tortoise smiled.</p><p>"There it is," said Zara softly. "We knew it was there all along."</p><p>That night, Simba curled up under the stars feeling very full indeed — full of roar, and full of love. 🌙</p>`
+  },
+  {
+    id:2, emoji:'🕷️', title:'Anansi and the Sky Kingdom',
+    age:'6-7', cat:'folktale', time:'8 min', badge:'Folktale',
+    vocab:{ word:'Anansi', def:'A famous spider trickster from West African and Caribbean folklore, known for his cleverness.' },
+    comp:{ q:'What did Anansi want from the Sky God?', opts:['Gold and treasure','All the stories in the world','A pair of wings','A golden throne'], correct:1 },
+    desc:'Anansi the spider tricks the Sky God to bring stories down to Earth for all children to enjoy forever.',
+    story:`<p>In the beginning, there were no stories on Earth. All the stories in the world lived with Nyame, the Sky God, locked in a golden box high above the clouds. The animals were very bored.</p><p>One day, Anansi the spider decided he would do something about this. He climbed his silk thread all the way up to the sky — up and up and up — until he stood before Nyame's golden throne.</p><p>"I wish to buy your stories," Anansi said boldly.</p><p>Nyame laughed so hard the clouds shook. "You? A tiny spider? What could you possibly offer me?"</p><p>"Tell me your price," said Anansi calmly, "and I will pay it."</p><p>Nyame thought for a long moment. "Bring me Onini the great python, Osebo the leopard, and the invisible hornets. Do this, and the stories are yours."</p><p>The other animals shook their heads. "Impossible!" But Anansi only smiled.</p><p>He caught Onini by tricking him into straightening himself against a long stick. He caught Osebo by digging a clever pit. He caught the hornets by convincing them it was raining and they must shelter in his gourd.</p><p>When Anansi returned with all three, the Sky God was astonished. He opened his golden box and gave all the stories to Anansi.</p><p>And that is why, to this very day, when someone tells a wonderful story, we say: "This is an Anansi story." 🕷️🌙</p>`
+  },
+  {
+    id:3, emoji:'🌙', title:"The Moon's Lullaby",
+    age:'2-3', cat:'bedtime', time:'3 min', badge:null,
+    vocab:{ word:'Lullaby', def:'A soft, gentle song sung to help a baby or child fall asleep.' },
+    comp:{ q:'What does the Moon do every night?', opts:['She sleeps too','She watches over all children','She goes on holiday','She plays with the stars'], correct:1 },
+    desc:'A gentle story where the Moon sings every child on Earth to sleep — one by one, starting with you.',
+    story:`<p>Every night, when the sun goes down, the Moon wakes up. She stretches her round, glowing arms and looks down at all the children on Earth.</p><p>"Time to sleep," the Moon whispers.</p><p>She starts far away — in the mountains, where little bears curl up in their dens. She hums her lullaby and the bears close their eyes.</p><p>Then she floats over the ocean, where baby dolphins stop jumping and drift quietly through the warm water.</p><p>She passes over the forests, where the baby owls tuck their heads under their wings.</p><p>And then — she comes to your window. She looks at you with her big, gentle face.</p><p>"Hello, little one," she whispers. She hums her softest lullaby just for you.</p><p>Your eyes feel heavy. Your body feels warm. Your blanket is so soft.</p><p>"I'll watch over you all night," says the Moon. "Every single hour. You are safe."</p><p>And slowly, slowly... you drift away to the most beautiful dreams. 🌙💛</p>`
+  },
+  {
+    id:4, emoji:'🐢', title:'Tortoise and the Eagle',
+    age:'6-7', cat:'folktale', time:'7 min', badge:'Folktale',
+    vocab:{ word:'Grateful', def:'Feeling thankful and happy for something good that happened to you.' },
+    comp:{ q:'What lesson does Tortoise learn?', opts:['Eagles are mean','Some gifts come in unexpected forms','Flying is easy','He should try harder'], correct:1 },
+    desc:'Tortoise has always dreamed of flying. When Eagle offers him a chance, he must decide what truly matters.',
+    story:`<p>Tortoise had one dream: to fly. Every day he watched the birds sweep and soar above him, and every day he felt the weight of his shell pulling him down.</p><p>"I would give anything to see the world from up there," he said.</p><p>One afternoon, Eagle landed beside him. "I heard your wish," said Eagle. "I will carry you. Climb on my back."</p><p>Tortoise could not believe it. He climbed carefully onto Eagle's great wings, and then — whoosh — they were rising. Up, up, past the trees, past the clouds, until the whole Earth spread below them like a beautiful blanket of green and blue.</p><p>"Oh," breathed Tortoise. It was more beautiful than he had ever imagined.</p><p>But then Eagle spoke. "I will put you down now — but I have no place to land in the sky. You must jump."</p><p>Tortoise looked down. It was very, very far. "But I will fall!" he cried.</p><p>"Yes," said Eagle. "Some things we dream of are not meant for us. But I brought you here so you could see. The seeing is the gift."</p><p>Gently, Eagle flew back down and set Tortoise safely on the ground. Tortoise sat quietly for a while. Then he smiled.</p><p>"I saw it," he said. "I really saw it." And that was enough. 🐢🌤️</p>`
+  },
+  {
+    id:5, emoji:'💛', title:'When Maya Had a Bad Day',
+    age:'4-5', cat:'emotional', time:'5 min', badge:null,
+    vocab:{ word:'Emotions', def:'The feelings inside us — like happiness, sadness, anger or fear. All feelings are okay.' },
+    comp:{ q:'What did Mum compare feelings to?', opts:['Sunshine','Rain clouds','The ocean','A big hill'], correct:1 },
+    desc:'Maya spilled her juice, argued with her brother, and cried at school. A warm story about feelings being okay.',
+    story:`<p>Maya had a very bad day.</p><p>First, she spilled her orange juice at breakfast. It went all over the table and onto her favourite dress. Then she argued with her brother about the blue crayon. He took it first, even though it was HER blue.</p><p>And at school, she dropped her drawing in a puddle, and it was ruined. She cried in front of everyone, and her cheeks went very red.</p><p>On the way home, Maya felt heavy inside. Like she was carrying a big grey cloud in her chest.</p><p>Her mum sat beside her on the step. She didn't say "cheer up" or "it wasn't that bad." She just put her arm around Maya and said, "That sounds really hard."</p><p>Maya leaned in. "I don't want any more bad days," she said.</p><p>"I know," said Mum. "But feelings are like rain clouds. They come. They feel very big. But they always, always pass."</p><p>Maya looked at the sky. The grey clouds from earlier were breaking apart, and through them, one golden ray of sun was coming through.</p><p>"Look," said Mum quietly. Maya watched the sunbeam reach all the way down to their garden. And slowly — just a little — the heavy grey feeling in her chest got lighter. 💛🌤️</p>`
+  },
+  {
+    id:6, emoji:'🚀', title:'Kofi and the Star Rocket',
+    age:'8-10', cat:'adventure', time:'10 min', badge:'New',
+    vocab:{ word:'Perseverance', def:'Keeping going even when things are hard. Not giving up — trying again and again until you succeed.' },
+    comp:{ q:'How did Kofi feel after coming second in the competition?', opts:['Angry and sad','Full of future and hopeful','He quit science','He blamed his cousin'], correct:1 },
+    desc:'Kofi builds a rocket from scratch in his backyard and discovers that the best adventures begin with believing.',
+    story:`<p>Everyone in the neighbourhood thought Kofi was strange. While other kids played football, Kofi spent his afternoons in the backyard surrounded by cardboard boxes, tin foil, and a very battered old science book. He was building a rocket.</p><p>"That will never fly," said his cousin Daniel, not unkindly.</p><p>"I know," said Kofi cheerfully. "But I'm learning while I build it."</p><p>Kofi had big plans. He wanted to go to space. He wanted to see Earth from above — a blue marble floating in darkness. His grandmother had told him that their ancestors looked at the same stars from this same soil, and he wanted to reach up and touch them.</p><p>Month after month, Kofi read and tried and failed and tried again. He filled three notebooks. He wrote to a real rocket engineer who, to his great surprise, wrote back. He entered the national science competition.</p><p>He didn't win. He came second. But the judge, an old woman with kind eyes, held his design for a long time.</p><p>"This one," she said quietly, "is going to do something real someday."</p><p>That night, Kofi lay in the backyard and looked up. The stars were thick tonight — thousands of them, more than he could count. He didn't feel discouraged. He felt full of future.</p><p>"I'm coming," he whispered to the sky. "Just give me time." 🚀⭐</p>`
+  },
+  {
+    id:7, emoji:'👑', title:'Sundiata: The Lion King of Mali',
+    age:'8-10', cat:'folktale', time:'10 min', badge:'Folktale',
+    vocab:{ word:'Empire', def:'A very large kingdom ruled by one powerful leader, often covering many countries or regions.' },
+    comp:{ q:'What was Sundiata known for as a child?', opts:['Being the fastest runner','Being unable to walk','Being very tall','Singing beautifully'], correct:1 },
+    desc:'The true story of Sundiata Keita — the boy who could not walk but rose to become the greatest king West Africa ever knew.',
+    story:`<p>Long ago, in the land that would become the great Mali Empire, a boy was born who could not walk. His name was Sundiata Keita, and the people whispered that he would never amount to anything.</p><p>His mother carried him everywhere on her back. The other children laughed. The king's other wives mocked her. "Your son will never stand," they said.</p><p>But Sundiata's mother never stopped believing.</p><p>One day, when Sundiata was seven years old, he heard the women laughing at his mother again. Something rose inside him — something iron and fire.</p><p>He asked for a great iron rod. The blacksmiths brought the heaviest one they had. Everyone watched. Sundiata gripped the rod with both hands. He pressed it against the earth. His arms shook. His legs trembled.</p><p>And then — slowly, with every muscle in his body — he stood up.</p><p>The rod bent under his strength. The crowd went silent.</p><p>Sundiata took his first steps. Then more. Then he walked across the courtyard, and he did not stop.</p><p>He grew up to become the greatest warrior Mali had ever seen. He defeated the fearsome Soumaoro Kante and united all the kingdoms under one banner of peace.</p><p>Sundiata Keita — the Lion King of Mali. The boy they said would never stand. 👑🌍</p>`
+  },
+  {
+    id:8, emoji:'🌊', title:'Anansi and the Talking Pot',
+    age:'4-5', cat:'folktale', time:'6 min', badge:'Folktale',
+    vocab:{ word:'Greedy', def:'Wanting more than your fair share, even when you already have enough.' },
+    comp:{ q:'What was the lesson in Anansi\'s story?', opts:['Pots can talk','Sharing brings more than keeping','Spiders are smart','Rivers are magical'], correct:1 },
+    desc:'Anansi finds a magical pot that multiplies food — but when he tries to keep it all for himself, the pot teaches him a lesson.',
+    story:`<p>One dry season, when food was very scarce, Anansi the spider was walking along the river when he found something extraordinary: a small clay pot sitting alone on a rock.</p><p>"Hello," said the pot.</p><p>Anansi jumped three feet in the air. "You can talk?!"</p><p>"I can do more than talk," said the pot. "Put one yam inside me and I will give you ten."</p><p>Anansi's eyes went very wide. He ran home, fetched one yam, dropped it in — and out came ten perfect yams. He could not believe it.</p><p>He told nobody. He hid the pot under his bed. Every day he used it, and every day he ate until his belly was round and full, while his neighbours went hungry.</p><p>But one morning, Anansi put in ten yams, hoping for a hundred. The pot was quiet for a very long time.</p><p>Then it said: "Anansi. A gift shared grows. A gift hidden shrinks."</p><p>And then the pot cracked down the middle and would never work again.</p><p>Anansi sat with his broken pot for a long time. Then he went outside, shared the yams he had left with his neighbours, and felt — for the first time in weeks — truly full. 🕷️🌙</p>`
+  }
+];
+
+const songs = [
+  { emoji:'🌙', title:'Hush Little Dreamer', type:'Lullaby • 3 min', text:'Hush little dreamer, close your eyes. Watch the stars light up the skies. The moon is smiling just for you. Sweet dreams are coming through and through. Rest your head upon your pillow soft. Let your little heart float high aloft. Morning will come when the sun shines bright. But for now little dreamer sleep through the night.' },
+  { emoji:'🌍', title:'African Lullaby', type:'Folktale Song • 4 min', text:'Ru ru ru little one. Sleep beneath the setting sun. Grandmother\'s voice is in the air. Her love wraps round you everywhere. The drums are quiet the fire is low. The village sleeps in the golden glow. Ru ru ru rest your eyes. Tomorrow waits beneath bright skies.' },
+  { emoji:'⭐', title:'Twinkle Twinkle Slow', type:'Classic • 2 min', text:'Twinkle twinkle little star how I wonder what you are. Up above the world so high like a diamond in the sky. When the blazing sun is gone when she nothing shines upon. Then you show your little light twinkle twinkle all the night.' },
+  { emoji:'🐘', title:'Elephant Stomp Lullaby', type:'Animal Song • 3 min', text:'Big grey elephant stomp stomp stomp. Walk so quietly through the swamp. Your babies sleeping trunk to tail. Elephant lullaby a sleepy trail. Shh now elephant slow your feet. The jungle sleeps in the evening heat. Stars are watching over you. Elephant dreams the whole night through.' },
+  { emoji:'🌊', title:'Ocean Waves to Sleep', type:'Calm • 5 min', text:'Listen to the ocean soft and low. Hear the gentle waves as they come and go. In and out in and out like a sleepy breath. The sea is singing you to rest. The fish are sleeping the crabs are still. The ocean rocks you with a peaceful thrill. Close your eyes and hear the sea. Drift away now soft and free.' },
+  { emoji:'🦋', title:'Butterfly Dream Song', type:'Gentle • 3 min', text:'Close your eyes and spread your wings. Dream of all the lovely things. Flowers sunshine morning light. Butterfly dreams all through the night. Float above the meadow green. Visit every place you have ever seen. When morning comes you will wake and say. I dreamed the most beautiful dream today.' },
+  { emoji:'🌿', title:'The Jungle Sleeps', type:'Adventure • 4 min', text:'The jungle is quiet now listen and hear. The parrots have settled no reason to fear. The monkeys are sleeping up high in the tree. The whole jungle is resting and so shall we. The leopard is curled in his spot by the stream. Every jungle creature is deep in a dream. Close your eyes little one the night is your friend. Sleep until morning when new days begin.' },
+  { emoji:'💫', title:'Moonbeam Lullaby', type:'Lullaby • 4 min', text:'Moonbeam moonbeam soft and bright. Shine your silver through the night. Touch the pillow where I lay. Take my worries all away. I have played and laughed today. Now my tired eyes will stay. Heavy heavy closed up tight. Moonbeam keep me safe tonight.' }
+];
+
+// FILTERS
+let currentAge = 'all', currentCat = 'all';
+
+function renderStories(ageFilter='all', catFilter='all') {
+  const grid = document.getElementById('storiesGrid');
+  const filtered = stories.filter(s =>
+    (ageFilter==='all' || s.age===ageFilter) &&
+    (catFilter==='all' || s.cat===catFilter)
+  );
+  grid.innerHTML = filtered.map(s => `
+    <div class="story-card">
+      <div class="story-thumb">
+        <span style="font-size:3.5rem">${s.emoji}</span>
+        ${s.badge ? `<span class="story-badge">${s.badge}</span>` : ''}
+      </div>
+      <div class="story-info">
+        <h3>${s.title}</h3>
+        <div class="story-meta">
+          <span class="story-age">Ages ${s.age}</span>
+          <span class="story-time">⏱ ${s.time}</span>
+        </div>
+        <p class="story-desc">${s.desc}</p>
+        <div class="story-actions">
+          <button class="btn-read" onclick="openStory(${s.id})">📖 Read</button>
+          <button class="btn-listen" onclick="openStory(${s.id},true)">🔊 Listen</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  if (!filtered.length) grid.innerHTML = '<p style="text-align:center;color:rgba(255,255,255,0.5);padding:40px;grid-column:1/-1">No stories found.</p>';
+}
+
+function filterAge(btn, age) {
+  document.querySelectorAll('.age-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentAge = age;
+  renderStories(currentAge, currentCat);
+}
+function filterCat(btn, cat) {
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = cat;
+  renderStories(currentAge, currentCat);
+}
+
+// SONGS
+function renderSongs() {
+  document.getElementById('songsGrid').innerHTML = songs.map((s,i) => `
+    <div class="song-card" onclick="playSong(${i})">
+      <div class="song-icon">${s.emoji}</div>
+      <div class="song-info"><h3>${s.title}</h3><p>${s.type}</p></div>
+      <button class="song-play" id="songPlay${i}">▶</button>
+    </div>
+  `).join('');
+}
+
+let currentSong = null;
+function playSong(i) {
+  stopSpeech();
+  const btn = document.getElementById('songPlay'+i);
+  if (currentSong === i) {
+    btn.classList.remove('playing'); btn.innerHTML='▶'; currentSong=null; return;
+  }
+  document.querySelectorAll('.song-play').forEach(b=>{ b.classList.remove('playing'); b.innerHTML='▶'; });
+  currentSong = i;
+  btn.classList.add('playing'); btn.innerHTML='■';
+  const utt = new SpeechSynthesisUtterance(songs[i].text);
+  utt.rate=0.75; utt.pitch=1.1;
+  utt.onend = () => { btn.classList.remove('playing'); btn.innerHTML='▶'; currentSong=null; };
+  window.speechSynthesis.speak(utt);
+}
+
+// MODAL
+let currentStoryText = '';
+let readHistory = [];
+
+function openStory(id, autoPlay=false) {
+  const s = stories.find(x=>x.id===id);
+  if (!s) return;
+  document.getElementById('modalEmoji').textContent = s.emoji;
+  document.getElementById('modalTitle').textContent = s.title;
+  document.getElementById('modalMeta').textContent = `Ages ${s.age} • ${s.time} read`;
+  document.getElementById('modalStory').innerHTML = s.story;
+  currentStoryText = s.story.replace(/<[^>]*>/g,'');
+  document.getElementById('modalProgress').style.width='0%';
+  document.getElementById('modalPlayBtn').textContent='▶ Read to Me';
+  document.getElementById('modalVocab').innerHTML = `
+    <div class="vocab-box">
+      <div class="vocab-word">📖 Word of the Story: ${s.vocab.word}</div>
+      <div class="vocab-def">${s.vocab.def}</div>
+    </div>`;
+  document.getElementById('modalComp').innerHTML = `
+    <div class="comprehension-box">
+      <div class="comp-question">🤔 Quick Question: ${s.comp.q}</div>
+      <div class="comp-options">
+        ${s.comp.opts.map((o,i)=>`<button class="comp-opt" onclick="checkAnswer(this,${i},${s.comp.correct})">${o}</button>`).join('')}
+      </div>
+    </div>`;
+  if (!readHistory.find(h=>h.id===id)) {
+    readHistory.unshift({ id, title:s.title, emoji:s.emoji, time:new Date().toLocaleDateString() });
+    if (readHistory.length>10) readHistory.pop();
+    updateRecentlyRead();
+  }
+  document.getElementById('storyModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  if (autoPlay) setTimeout(()=>playModalStory(),300);
+}
+
+function checkAnswer(btn, chosen, correct) {
+  const opts = btn.closest('.comp-options').querySelectorAll('.comp-opt');
+  opts.forEach(o => o.disabled=true);
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    btn.textContent = '✅ ' + btn.textContent + ' — Correct!';
+  } else {
+    btn.classList.add('wrong');
+    opts[correct].classList.add('correct');
+  }
+}
+
+function closeModal() {
+  document.getElementById('storyModal').classList.remove('open');
+  document.body.style.overflow='';
+  stopSpeech();
+}
+document.getElementById('storyModal').addEventListener('click', function(e) {
+  if (e.target===this) closeModal();
+});
+
+// SPEECH
+let selectedVoiceLabel = 'Mama Bear';
+function selectVoice(btn, label) {
+  btn.closest('.voice-options').querySelectorAll('.voice-opt').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedVoiceLabel = label;
+}
+function getVoiceSettings(label) {
+  const map = { 'Mama Bear':{pitch:1.2,rate:0.85},'Grandpa':{pitch:0.8,rate:0.80},'Storyteller':{pitch:1.0,rate:0.90},'Princess':{pitch:1.4,rate:0.95} };
+  return map[label]||{pitch:1,rate:0.9};
+}
+function stopSpeech() { window.speechSynthesis.cancel(); }
+
+function playModalStory() {
+  const btn = document.getElementById('modalPlayBtn');
+  if (window.speechSynthesis.speaking) { stopSpeech(); btn.textContent='▶ Read to Me'; return; }
+  const speed = parseFloat(document.getElementById('modalSpeed').value);
+  const s = getVoiceSettings(selectedVoiceLabel);
+  const utt = new SpeechSynthesisUtterance(currentStoryText);
+  utt.rate=s.rate*speed; utt.pitch=s.pitch;
+  utt.onstart=()=>{ btn.textContent='■ Stop'; animateProgress('modalProgress',utt); };
+  utt.onend=()=>{ btn.textContent='▶ Read to Me'; document.getElementById('modalProgress').style.width='0%'; };
+  window.speechSynthesis.speak(utt);
+}
+
+function playGenStory() {
+  const btn = document.getElementById('genPlayBtn');
+  if (window.speechSynthesis.speaking) { stopSpeech(); btn.textContent='▶ Read to Me'; return; }
+  const text = document.getElementById('genStoryText').innerText;
+  const speed = parseFloat(document.getElementById('genSpeed').value);
+  const s = getVoiceSettings(selectedVoiceLabel);
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.rate=s.rate*speed; utt.pitch=s.pitch;
+  utt.onstart=()=>{ btn.textContent='■ Stop'; animateProgress('genProgress',utt); };
+  utt.onend=()=>{ btn.textContent='▶ Read to Me'; document.getElementById('genProgress').style.width='0%'; };
+  window.speechSynthesis.speak(utt);
+}
+
+function playBadDayStory() {
+  const btn = document.getElementById('baddayPlayBtn');
+  if (window.speechSynthesis.speaking) { stopSpeech(); btn.textContent='▶ Read to Me'; return; }
+  const text = document.getElementById('baddayText').innerText;
+  const speed = parseFloat(document.getElementById('baddaySpeed').value);
+  const s = getVoiceSettings(selectedVoiceLabel);
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.rate=s.rate*speed; utt.pitch=s.pitch;
+  utt.onstart=()=>{ btn.textContent='■ Stop'; animateProgress('baddayProgress',utt); };
+  utt.onend=()=>{ btn.textContent='▶ Read to Me'; document.getElementById('baddayProgress').style.width='0%'; };
+  window.speechSynthesis.speak(utt);
+}
+
+function animateProgress(barId, utt) {
+  const bar = document.getElementById(barId);
+  const dur = (utt.text.length/10)*(1/utt.rate)*1000;
+  let start=null;
+  function step(ts) {
+    if (!start) start=ts;
+    bar.style.width=Math.min(((ts-start)/dur)*100,100)+'%';
+    if (window.speechSynthesis.speaking) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// PILLS & SKIN
+function togglePill(el) { el.classList.toggle('selected'); }
+let selectedSkin = 'medium dark';
+function selectSkin(el, skin) {
+  document.querySelectorAll('.skin-dot').forEach(d=>d.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedSkin = skin;
+}
+let selectedFeeling = '';
+function selectFeeling(el, feeling) {
+  document.querySelectorAll('.feeling-pill').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedFeeling = feeling;
+}
+
+// AI GENERATOR
+async function generateStory() {
+  const name = document.getElementById('childName').value.trim()||'the little one';
+  const age = document.getElementById('ageGroup').value;
+  const theme = document.getElementById('storyTheme').value;
+  const favs = [...document.querySelectorAll('#favPills .pill.selected')].map(p=>p.textContent.trim()).join(', ');
+  const skin = selectedSkin;
+  const btn = document.getElementById('genBtn');
+  btn.disabled=true; btn.textContent='✨ Creating...';
+  const box = document.getElementById('generatedStory');
+  const output = document.getElementById('storyOutput');
+  const loading = document.getElementById('loadingDots');
+  box.classList.add('visible'); output.style.display='none'; loading.style.display='flex';
+  stopSpeech();
+  const prompt = `Write a bedtime story for a child aged ${age}. The child's name is ${name}. The main character should have ${skin} skin tone. The story theme is: ${theme}. ${favs?`Include these elements: ${favs}.`:''}
+Write a warm imaginative age-appropriate bedtime story. It should be 300-400 words, have a beginning middle and end, end peacefully ready for sleep, use simple vivid language. If the theme is african folktale draw on African folklore.
+Format: Start with TITLE: [story title] on its own line then the story in short paragraphs separated by blank lines.`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:1000, messages:[{role:'user',content:prompt}] })
+    });
+    const data = await res.json();
+    const text = data.content.map(c=>c.text||'').join('');
+    const lines = text.trim().split('\n');
+    let title = 'A Story Just for You';
+    let storyLines = lines;
+    if (lines[0].startsWith('TITLE:')) { title=lines[0].replace('TITLE:','').trim(); storyLines=lines.slice(1); }
+    document.getElementById('genTitle').textContent='🌙 '+title;
+    document.getElementById('genStoryText').innerHTML=storyLines.filter(l=>l.trim()).map(l=>`<p>${l}</p>`).join('');
+    document.getElementById('genProgress').style.width='0%';
+    document.getElementById('genPlayBtn').textContent='▶ Read to Me';
+  } catch(e) {
+    document.getElementById('genTitle').textContent='🌙 A Story for '+name;
+    document.getElementById('genStoryText').innerHTML=`<p>Once upon a time, there was a wonderful child named ${name} who loved ${favs||'magical adventures'}.</p><p>Every night before bed, ${name} would close their eyes and dream of faraway places where brave heroes went on incredible journeys.</p><p>And tonight, ${name}'s biggest adventure was just beginning — in the land of dreams. Sleep tight, little one. 🌙</p>`;
+  }
+  loading.style.display='none'; output.style.display='block';
+  btn.disabled=false; btn.textContent='✨ Create My Story';
+}
+
+// BAD DAY STORY
+async function generateBadDayStory() {
+  const name = document.getElementById('baddayName').value.trim()||'your little one';
+  const feeling = selectedFeeling||'sad';
+  const what = document.getElementById('baddayWhat').value.trim();
+  const btn = document.getElementById('baddayBtn');
+  btn.disabled=true; btn.textContent='💛 Finding story...';
+  const box = document.getElementById('baddayStory');
+  const output = document.getElementById('baddayOutput');
+  const loading = document.getElementById('baddayLoading');
+  box.classList.add('visible'); output.style.display='none'; loading.style.display='flex';
+  stopSpeech();
+  const prompt = `Write a warm comforting bedtime story for a child named ${name} who is feeling ${feeling}. ${what?`What happened: ${what}.`:''}
+The story should gently address the emotion, help the child feel understood and safe, and end with the child feeling peaceful and ready for sleep. Keep it 250-350 words. Simple warm language.
+Format: TITLE: [title] then the story in short paragraphs.`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:800, messages:[{role:'user',content:prompt}] })
+    });
+    const data = await res.json();
+    const text = data.content.map(c=>c.text||'').join('');
+    const lines = text.trim().split('\n');
+    let title='A Story Just for You'; let storyLines=lines;
+    if (lines[0].startsWith('TITLE:')) { title=lines[0].replace('TITLE:','').trim(); storyLines=lines.slice(1); }
+    document.getElementById('baddayTitle').textContent='💛 '+title;
+    document.getElementById('baddayText').innerHTML=storyLines.filter(l=>l.trim()).map(l=>`<p>${l}</p>`).join('');
+    document.getElementById('baddayProgress').style.width='0%';
+    document.getElementById('baddayPlayBtn').textContent='▶ Read to Me';
+  } catch(e) {
+    document.getElementById('baddayTitle').textContent='💛 You Are Loved, '+name;
+    document.getElementById('baddayText').innerHTML=`<p>Sometimes days feel very heavy. It is okay to feel ${feeling}. Every feeling is allowed.</p><p>${name}, even on the hardest days, the stars still come out at night. The moon still glows. And someone who loves you is always near.</p><p>Close your eyes now. Let the day go. Tomorrow is a brand new chance. Sleep tight. 🌙</p>`;
+  }
+  loading.style.display='none'; output.style.display='block';
+  btn.disabled=false; btn.textContent='💛 Find My Story';
+}
+
+// PRINT
+function printStory(titleId, textId) {
+  const title = document.getElementById(titleId).textContent;
+  const text = document.getElementById(textId).innerHTML;
+  document.getElementById('printArea').innerHTML=`<h1 style="font-size:24px;margin-bottom:20px">${title}</h1>${text}<p style="margin-top:30px;font-size:12px;color:#666">Once Upon A Yawn — onceuponayawn.com</p>`;
+  document.getElementById('printArea').style.display='block';
+  window.print();
+  document.getElementById('printArea').style.display='none';
+}
+
+// SLEEP SOUNDS using Web Audio API
+const audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+const soundNodes = {};
+const soundVolumes = { rain:0.5, ocean:0.5, fire:0.5, wind:0.5, white:0.5, lullaby:0.5 };
+
+function createNoise(type) {
+  const bufferSize = audioCtx.sampleRate * 3;
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  if (type==='white'||type==='rain') {
+    for (let i=0;i<bufferSize;i++) data[i]=Math.random()*2-1;
+  } else if (type==='ocean') {
+    for (let i=0;i<bufferSize;i++) data[i]=(Math.random()*2-1)*Math.sin(i/1000);
+  } else if (type==='fire') {
+    for (let i=0;i<bufferSize;i++) data[i]=(Math.random()*2-1)*0.3*(1+Math.sin(i/200));
+  } else if (type==='wind') {
+    for (let i=0;i<bufferSize;i++) data[i]=(Math.random()*2-1)*0.5*Math.sin(i/3000);
+  } else if (type==='lullaby') {
+    const notes=[261,293,329,349,392,440];
+    for (let i=0;i<bufferSize;i++) {
+      const note=notes[Math.floor(i/8000)%notes.length];
+      data[i]=Math.sin(2*Math.PI*note*(i/audioCtx.sampleRate))*0.3;
+    }
+  }
+  return buffer;
+}
+
+function toggleSound(type) {
+  if (audioCtx.state==='suspended') audioCtx.resume();
+  const btn = document.getElementById('btn-'+type);
+  const track = document.getElementById('track-'+type);
+  if (soundNodes[type]) {
+    soundNodes[type].gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.3);
+    setTimeout(()=>{ if(soundNodes[type]){ soundNodes[type].source.stop(); delete soundNodes[type]; } },500);
+    btn.classList.remove('playing'); btn.textContent='▶ Play';
+    track.classList.remove('active');
+  } else {
+    const buffer = createNoise(type);
+    const source = audioCtx.createBufferSource();
+    source.buffer=buffer; source.loop=true;
+    const gainNode = audioCtx.createGain();
+    gainNode.gain.value=soundVolumes[type]*0.3;
+    source.connect(gainNode); gainNode.connect(audioCtx.destination);
+    source.start();
+    soundNodes[type]={ source, gainNode };
+    btn.classList.add('playing'); btn.textContent='■ Stop';
+    track.classList.add('active');
+  }
+}
+
+function setVolume(type, val) {
+  soundVolumes[type]=val/100;
+  if (soundNodes[type]) soundNodes[type].gainNode.gain.value=(val/100)*0.3;
+}
+
+// SLEEP TIMER
+let sleepTimerInterval=null;
+function setSleepTimer(minutes) {
+  if (sleepTimerInterval) clearInterval(sleepTimerInterval);
+  let secs=minutes*60;
+  const display=document.getElementById('sleepTimerDisplay');
+  display.style.display='block';
+  function tick() {
+    const m=Math.floor(secs/60); const s=secs%60;
+    display.textContent=`${m}:${s.toString().padStart(2,'0')}`;
+    if (secs<=0) {
+      clearInterval(sleepTimerInterval);
+      Object.keys(soundNodes).forEach(t=>toggleSound(t));
+      display.textContent='Sweet dreams 🌙';
+      return;
+    }
+    secs--;
+  }
+  tick();
+  sleepTimerInterval=setInterval(tick,1000);
+}
+
+// STREAK & BADGES
+let streak=0;
+let streakDays=[];
+const allBadges=[
+  { icon:'⭐', name:'First Night', req:1 },
+  { icon:'🌙', name:'3 Nights', req:3 },
+  { icon:'🔥', name:'7 Nights', req:7 },
+  { icon:'💫', name:'14 Nights', req:14 },
+  { icon:'👑', name:'30 Nights', req:30 },
+  { icon:'🌟', name:'Dream Star', req:50 }
+];
+
+function markTonight() {
+  const today=new Date().toDateString();
+  if (streakDays.length && streakDays[streakDays.length-1]===today) return;
+  const yesterday=new Date();
+  yesterday.setDate(yesterday.getDate()-1);
+  if (streakDays.length && streakDays[streakDays.length-1]===yesterday.toDateString()) {
+    streak++;
+  } else {
+    streak=1;
+    streakDays=[];
+  }
+  streakDays.push(today);
+  updateStreakUI();
+  updateBadges();
+}
+
+function updateStreakUI() {
+  document.getElementById('streakCount').textContent=streak;
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const today=new Date();
+  let html='';
+  for (let i=6;i>=0;i--) {
+    const d=new Date(); d.setDate(today.getDate()-i);
+    const ds=d.toDateString();
+    const isDone=streakDays.includes(ds);
+    const isToday=i===0;
+    html+=`<div class="streak-day ${isDone?'done':isToday?'today':'missed'}">${days[d.getDay()]}</div>`;
+  }
+  document.getElementById('streakDays').innerHTML=html;
+}
+
+function updateBadges() {
+  document.getElementById('badgesGrid').innerHTML=allBadges.map(b=>`
+    <div class="badge-item ${streak>=b.req?'earned':''}">
+      <div class="badge-icon">${streak>=b.req?b.icon:'🔒'}</div>
+      <div class="badge-name">${b.name}<br>${streak>=b.req?'Earned!':streak+'/'+b.req}</div>
+    </div>
+  `).join('');
+}
+
+function updateRecentlyRead() {
+  const el=document.getElementById('recentlyRead');
+  if (!readHistory.length) { el.textContent='No stories read yet.'; return; }
+  el.innerHTML=readHistory.map(h=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06)">
+      <span style="font-size:1.5rem">${h.emoji}</span>
+      <div><div style="font-weight:700;font-size:0.9rem">${h.title}</div><div style="color:rgba(255,255,255,0.4);font-size:0.75rem">${h.time}</div></div>
+    </div>
+  `).join('');
+}
+
+// BEDTIME ROUTINE TIMER
+const routineData=[
+  { icon:'🛁', name:'Bath Time', desc:'Warm bath to relax the body', mins:10 },
+  { icon:'👕', name:'Pyjamas On', desc:'Put on cosy sleepwear', mins:5 },
+  { icon:'🦷', name:'Brush Teeth', desc:'Two minutes of brushing', mins:2 },
+  { icon:'📖', name:'Story Time', desc:'One magical bedtime story', mins:10 },
+  { icon:'🙏', name:'Gratitude', desc:'Name three good things from today', mins:3 },
+  { icon:'🌙', name:'Lights Out', desc:'Close eyes and drift to sleep', mins:5 }
+];
+
+function renderRoutine() {
+  document.getElementById('routineSteps').innerHTML=routineData.map((s,i)=>`
+    <div class="routine-step" id="step-${i}">
+      <div class="step-icon">${s.icon}</div>
+      <div class="step-info"><h4>${s.name}</h4><p>${s.desc}</p></div>
+      <div class="step-timer" id="stepTimer-${i}">${s.mins}:00</div>
+    </div>
+  `).join('');
+}
+
+let routineActive=false;
+let routineIndex=0;
+let routineInterval=null;
+
+function startRoutine() {
+  if (routineActive) {
+    clearInterval(routineInterval);
+    routineActive=false;
+    routineIndex=0;
+    document.getElementById('routineBtn').textContent='▶ Start Routine';
+    document.querySelectorAll('.routine-step').forEach(s=>{ s.classList.remove('active','done'); });
+    renderRoutine();
+    return;
+  }
+  routineActive=true;
+  routineIndex=0;
+  document.getElementById('routineBtn').textContent='■ Stop Routine';
+  runStep(0);
+}
+
+function runStep(idx) {
+  if (idx>=routineData.length) {
+    routineActive=false;
+    document.getElementById('routineBtn').textContent='✅ Routine Complete!';
+    return;
+  }
+  document.querySelectorAll('.routine-step').forEach((s,i)=>{
+    s.classList.remove('active');
+    if (i<idx) s.classList.add('done');
+  });
+  document.getElementById('step-'+idx).classList.add('active');
+  let secs=routineData[idx].mins*60;
+  clearInterval(routineInterval);
+  routineInterval=setInterval(()=>{
+    const m=Math.floor(secs/60); const s=secs%60;
+    const el=document.getElementById('stepTimer-'+idx);
+    if (el) el.textContent=`${m}:${s.toString().padStart(2,'0')}`;
+    if (secs<=0) { clearInterval(routineInterval); runStep(idx+1); return; }
+    secs--;
+  },1000);
+}
+
+// INIT
+renderStories();
+renderSongs();
+renderRoutine();
+updateStreakUI();
+updateBadges();
+</script>
+</body>
+</html>
